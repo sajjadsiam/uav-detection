@@ -1,0 +1,81 @@
+# Training Configuration for UAV Object Detection
+
+# Model settings
+model:
+  size: 'm'  # Model size: 'n', 's', 'm', 'l', 'x'
+  num_classes: 10  # Number of object classes
+  pretrained: ''  # Path to pretrained weights (empty for training from scratch)
+
+# Training hyperparameters
+train:
+  epochs: 300
+  batch_size: 16
+  img_size: 640
+  cache: false  # Cache images in RAM (requires sufficient memory)
+  workers: 8  # Number of data loading workers
+  
+  # Optimizer settings
+  optimizer: 'AdamW'  # Options: 'SGD', 'Adam', 'AdamW'
+  lr: 0.001  # Initial learning rate
+  momentum: 0.937  # SGD momentum
+  weight_decay: 0.0005
+  
+  # Learning rate schedule
+  warmup_epochs: 3
+  scheduler: 'cosine'  # Options: 'cosine', 'step', 'linear'
+  
+  # Loss weights
+  box_weight: 7.5
+  cls_weight: 0.5
+  obj_weight: 1.0
+  
+  # Regularization
+  dropout: 0.0
+  freeze_layers: 0  # Number of layers to freeze (0 = no freezing)
+  
+  # Mixed precision training
+  amp: true  # Automatic Mixed Precision
+  
+  # EMA
+  ema: true
+  ema_decay: 0.9999
+
+# Augmentation settings
+augmentation:
+  hsv_h: 0.015  # HSV-Hue augmentation
+  hsv_s: 0.7    # HSV-Saturation augmentation
+  hsv_v: 0.4    # HSV-Value augmentation
+  degrees: 0.0  # Rotation (+/- deg)
+  translate: 0.1  # Translation (+/- fraction)
+  scale: 0.5    # Scale (+/- gain)
+  shear: 0.0    # Shear (+/- deg)
+  perspective: 0.0  # Perspective (+/- fraction)
+  flipud: 0.1   # Vertical flip probability
+  fliplr: 0.5   # Horizontal flip probability
+  mosaic: 1.0   # Mosaic augmentation probability
+  mixup: 0.0    # Mixup augmentation probability
+
+# Validation settings
+val:
+  batch_size: 16
+  img_size: 640
+  conf_thresh: 0.001  # Confidence threshold
+  iou_thresh: 0.6     # NMS IoU threshold
+  eval_interval: 1    # Validate every N epochs
+
+# Paths
+paths:
+  data: 'configs/data_config.yaml'
+  save_dir: 'runs/train'
+  resume: ''  # Path to checkpoint to resume training
+
+# Hardware
+device: 'cuda'  # 'cuda' or 'cpu'
+seed: 42  # Random seed for reproducibility
+
+# Logging
+logging:
+  project: 'UAV-Detection'
+  name: 'hybrid-attention'
+  log_interval: 10  # Log every N batches
+  save_period: 50  # Save checkpoint every N epochs

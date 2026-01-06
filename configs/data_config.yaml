@@ -1,0 +1,37 @@
+# UAV object detection classes
+
+# Example for VisDrone dataset (10 classes)
+names:
+  0: pedestrian
+  1: people
+  2: bicycle
+  3: car
+  4: van
+  5: truck
+  6: tricycle
+  7: awning-tricycle
+  8: bus
+  9: motor
+
+nc: 10  # number of classes
+
+# Paths to dataset (update these with your actual paths)
+train:
+  images: 'datasets/VisDrone/images/train'
+  annotations: 'datasets/VisDrone/annotations/train.json'
+  format: 'coco'
+
+val:
+  images: 'datasets/VisDrone/images/val'
+  annotations: 'datasets/VisDrone/annotations/val.json'
+  format: 'coco'
+
+test:
+  images: 'datasets/VisDrone/images/test'
+  annotations: 'datasets/VisDrone/annotations/test.json'
+  format: 'coco'
+
+# Dataset information
+name: 'VisDrone'
+type: 'aerial'
+description: 'VisDrone dataset for UAV-based object detection'
